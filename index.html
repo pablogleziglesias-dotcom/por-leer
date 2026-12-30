@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Por leer</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Por leer">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-192.png"><link rel="icon" href="icono-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121214);--ink:light-dark(#151517,#f1f1ef);--soft:light-dark(#66666c,#a3a3aa);--line:light-dark(#e4e4e6,#2c2c31);--fill:light-dark(#f4f4f5,#1e1e22);--red:light-dark(#cf1f2e,#ff5d66);--onred:light-dark(#fff,#1a0507);--lit:Literata,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+main{max-width:1100px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 20px 0}
+h1{font:400 34px/1.1 var(--lit);margin:0;letter-spacing:-.01em}
+h2{font:400 23px/1.2 var(--lit);margin:0}
+p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:start}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}
+.link{min-height:44px;color:var(--soft);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.btn{min-height:48px;padding:0 22px;border-radius:24px;background:var(--red);color:var(--onred);font-weight:600;text-align:center}
+.btn.alt{background:var(--fill);color:var(--ink)}
+.chips{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;color:var(--soft);border-bottom:2px solid transparent}
+.chips [aria-pressed=true]{color:var(--ink);border-color:var(--red);font-weight:500}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;max-width:180px;min-height:60px;text-align:center;color:var(--soft);font-size:15px}
+nav [aria-current=page]{color:var(--ink);font-weight:600}
+.cov{position:relative;aspect-ratio:2/3;overflow:hidden;display:block;width:100%;container-type:inline-size;border-radius:2px;box-shadow:0 1px 2px #0003,0 8px 20px -10px #0005}
+.cov span{position:absolute;inset:0;padding:10cqw;display:flex;flex-direction:column;justify-content:space-between}
+.cov b{font:400 13.5cqw/1.08 var(--lit);overflow-wrap:break-word;hyphens:auto}.cov b.l{font-size:10.5cqw}
+.cov i{font:500 7.5cqw/1.2 "Instrument Sans",sans-serif}
+.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -20px 0;scrollbar-width:none}.deck::-webkit-scrollbar{display:none}
+.deck article{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;padding:8px 28px 12px;display:grid;justify-items:center;align-content:start;text-align:center;gap:4px}
+.deck .cov{width:min(56vw,30svh,300px);margin-bottom:16px;text-align:start}
+.deck .syn{max-width:34em;margin:8px 0 16px;font:400 17px/1.55 var(--lit);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.soft{color:var(--soft)}
+@media(min-width:760px){.deck article{flex-basis:60%}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:22px 16px;margin:16px 0 34px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:30px 24px}}
+.grid button{display:block;width:100%}.grid small{display:block;margin-top:7px;font-size:13px;color:var(--soft);min-height:1.5em}
+.rows{margin:8px 0 30px}.rows button{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;width:100%;padding:10px 0;border-bottom:1px solid var(--line)}
+.rows strong{display:block;font:400 18px/1.25 var(--lit)}.rows small{font-size:14px;color:var(--soft)}
+.st{color:var(--red);letter-spacing:1px;white-space:nowrap}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 22px}.tools input{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+textarea{line-height:1.5;resize:vertical}label{display:block;font-size:14px;color:var(--soft);margin-top:14px}label>*{margin-top:4px;color:var(--ink)}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--ink);padding-top:12px}
+.table{display:grid;gap:36px;margin-top:22px}.table article{display:grid;grid-template-columns:112px 1fr;gap:20px}.table article>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.empty{padding:9vh 0;max-width:30em}.empty p{font:400 21px/1.45 var(--lit);margin-bottom:20px}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:93dvh;background:var(--bg);color:var(--ink);border-radius:16px 16px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0008}@media(min-width:760px){dialog{margin:auto;border-radius:16px}}
+.in{padding:8px 22px calc(30px + env(safe-area-inset-bottom))}.close{display:block;margin-left:auto}
+.head{display:grid;grid-template-columns:118px 1fr;gap:20px;align-items:end;margin-bottom:20px}
+.read{font:400 18px/1.6 var(--lit);margin:18px 0;white-space:pre-line}
+.stars{display:flex}.stars button{width:48px;height:48px;font-size:32px;line-height:48px;text-align:center;color:var(--line)}.stars .on{color:var(--red)}
+.lab{font-size:14px;color:var(--soft);margin-top:18px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:480px;margin:auto;background:var(--ink);color:var(--bg);padding:4px 18px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:48px;z-index:9}#toast[hidden]{display:none}#toast button{font-weight:600;min-height:44px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<main id="app"></main>
+<nav aria-label="Secciones"><button data-tab="ojear">Ojear</button><button data-tab="mesilla">Mesilla</button><button data-tab="lista">Lista</button><button data-tab="mas">Añadir</button></nav>
+<dialog id="dlg"><div class="in" id="sheet"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script id="semilla">
+// Lista inicial. id fijo; lo que Pablo marque en su móvil nunca se pisa.
+const SEMILLA=[
+{id:"dune-1",t:"Dune",a:"Frank Herbert",y:1965,p:605,c:"Ciencia ficción",s:"Dune",n:1,m:["engancha","denso"],img:"ol:15278237",d:"La familia Atreides recibe el gobierno de Arrakis, un planeta desértico y el único lugar donde existe la especia, la sustancia de la que depende todo el imperio. Es un regalo envenenado, y el joven Paul tendrá que aprender a vivir según las reglas del desierto."},
+{id:"dune-2",t:"El mesías de Dune",a:"Frank Herbert",y:1969,p:279,c:"Ciencia ficción",s:"Dune",n:2,m:["denso"],img:"ol:5277575",d:"Doce años después, Paul descubre que ganar era la parte fácil. Una novela más corta e íntima sobre lo que cuesta ser adorado."},
+{id:"dune-3",t:"Hijos de Dune",a:"Frank Herbert",y:1976,p:504,c:"Ciencia ficción",s:"Dune",n:3,m:["denso"],img:"ol:14555554",d:"Los gemelos Atreides heredan un imperio, una religión y un planeta que está dejando de ser desierto."},
+{id:"ej-rebeca",t:"Rebeca",a:"Daphne du Maurier",y:1938,p:410,c:"Misterio",m:["engancha"],d:"Una joven tímida se casa con un viudo rico y se instala en su mansión, Manderley. Allí todo, desde los muebles hasta el ama de llaves, sigue perteneciendo a la primera esposa."},
+{id:"ej-infinito",t:"El infinito en un junco",a:"Irene Vallejo",y:2019,p:450,c:"Historia",m:["ligero"],d:"La historia de cómo nacieron los libros en el mundo antiguo, contada con anécdotas, viajes y gente dispuesta a jugársela por un rollo de papiro."},
+{id:"ej-metamorfosis",t:"La metamorfosis",a:"Franz Kafka",y:1915,p:120,c:"Clásicos",m:["denso"],d:"Gregor Samsa despierta convertido en un insecto y lo primero que le preocupa es que llega tarde al trabajo."},
+{id:"ej-pedro",t:"Pedro Páramo",a:"Juan Rulfo",y:1955,p:130,c:"Clásicos",m:["denso"],d:"Juan Preciado llega a Comala a buscar a su padre. El pueblo está lleno de voces, y poco a poco se entiende por qué."},
+{id:"ej-diez",t:"Diez negritos",a:"Agatha Christie",y:1939,p:220,c:"Misterio",m:["engancha","ligero"],d:"Diez desconocidos aceptan una invitación a una isla. El anfitrión no aparece, y alguien empieza a cobrarse cuentas pendientes."}
+];
+</script>
+<script>{
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'),sheet=$('#sheet');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const E={pendiente:'Pendiente',siguiente:'En la mesilla',leyendo:'Leyendo',leido:'Leído',ahorano:'Ahora no',abandonado:'Abandonado'};
+const M={todo:'Sorpréndeme',corto:'Corto',engancha:'Que enganche',ligero:'Ligero',denso:'Denso'};
+const PAL=[['#cf1f2e','#fff'],['#f3c62f','#151517'],['#1f3f94','#fff'],['#e9e7e2','#151517'],['#19191b','#fff'],['#f29bb0','#151517'],['#23684f','#fff'],['#a9c7e8','#151517']];
+const KEY='por-leer-v1';
+let S={b:[],seen:[],key:'',tab:'ojear',view:'portadas',grp:'nada',ord:'titulo',est:'todos',hoyno:{}};
+let mem=true;
+try{const r=localStorage.getItem(KEY);if(r)S={...S,...JSON.parse(r)}}catch{mem=false}
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+if(S.hoyno.dia!==hoy())S.hoyno={dia:hoy(),ids:[]};
+let warned=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{if(mem&&!warned++)toast('No se ha podido guardar: falta espacio en el móvil')}};
+for(const x of SEMILLA)if(!S.seen.includes(x.id)){S.seen.push(x.id);if(!S.b.some(b=>norm(b.t)===norm(x.t)&&norm(b.a)===norm(x.a)))S.b.push({e:'pendiente',r:0,f:Date.now(),...x})}
+save();navigator.storage?.persist?.().catch(()=>{});
+const by=id=>S.b.find(b=>b.id===id);
+const hash=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
+const src=(i,g)=>!i?'':i.startsWith('ol:')?`https://covers.openlibrary.org/b/id/${i.slice(3)}-${g?'L':'M'}.jpg?default=false`:i;
+const cov=(b,g)=>{const[p,k]=PAL[(h=>((h^h>>>9^h>>>17)>>>0)%PAL.length)(hash(b.s||b.a||b.t))],u=src(b.img,g);return `<span class="cov" style="background:${p};color:${k}"><span><b class="${b.t.length>24?'l':''}">${esc(b.t)}</b><i>${esc(b.a)}</i></span>${u?`<img src="${esc(u)}" alt="" loading="lazy">`:''}</span>`};
+// portada rota o vacía: queda la tipográfica
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.naturalWidth<20)e.target.remove()},true);
+const stars=n=>n?`<span class="st" aria-label="${n} de 5 estrellas">${'★'.repeat(n)}</span>`:'';
+const meta=b=>[b.a,b.p&&b.p+' págs.'].filter(Boolean).map(esc).join(', ');
+let tt;function toast(m,fn,l='Deshacer'){const t=$('#toast');t.replaceChildren(Object.assign(document.createElement('span'),{textContent:m}));if(fn){const b=Object.assign(document.createElement('button'),{textContent:l});b.onclick=()=>{t.hidden=true;fn()};t.append(b)}(dlg.open?dlg:document.body).append(t);t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,5000)}
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cmp=(a,b)=>a.localeCompare(b,'es',{sensitivity:'base'});
+let mood='todo',deck=null,q='',mezcla={};
+
+function mk(){let a=S.b.filter(b=>b.e==='pendiente'&&!S.hoyno.ids.includes(b.id));if(mood==='corto')a=a.filter(b=>b.p&&b.p<=220);else if(mood!=='todo')a=a.filter(b=>b.m?.includes(mood));a=shuf(a);deck=(mood==='todo'?a.slice(0,30):a.slice(0,3)).map(b=>b.id)}
+const V={
+ojear(){if(!deck)mk();const l=deck.map(by).filter(b=>b?.e==='pendiente');
+return `<div class="top"><h1>¿Qué te apetece?</h1><button class="link" data-a="barajar">Barajar</button></div>
+<div class="chips">${Object.entries(M).map(([k,v])=>`<button data-a="mood" data-v="${k}" aria-pressed="${k===mood}">${v}</button>`).join('')}</div>`+
+(l.length?`<div class="deck" id="deck" tabindex="0" aria-label="Libros para ojear">${l.map(b=>`<article data-id="${esc(b.id)}"><button data-a="abrir" data-id="${esc(b.id)}" aria-label="Ver ${esc(b.t)}">${cov(b,1)}</button><h2>${esc(b.t)}</h2><p class="soft">${meta(b)}</p><p class="syn">${esc(b.d||'')}</p><div class="acts"><button class="btn" data-a="mesilla" data-id="${esc(b.id)}">Me apetece</button><button class="btn alt" data-a="hoyno" data-id="${esc(b.id)}">Hoy no</button></div></article>`).join('')}</div>`
+:`<div class="empty"><p>${mood==='todo'?'No queda nada por ojear hoy.':'No hay pendientes de este tipo.'}</p><button class="btn alt" data-a="${mood==='todo'?'reset':'mood'}" data-v="todo">${mood==='todo'?'Volver a ver los descartados':'Ver todos'}</button></div>`)},
+mesilla(){const l=S.b.filter(b=>b.e==='leyendo'||b.e==='siguiente').sort((a,b)=>(a.e==='leyendo'?0:1)-(b.e==='leyendo'?0:1));
+return `<div class="top"><h1>En la mesilla</h1></div>`+(l.length?`<p class="soft">Caben tres. El resto puede esperar.</p><div class="table">${l.map(b=>`<article><button data-a="abrir" data-id="${esc(b.id)}" aria-label="Ver ${esc(b.t)}">${cov(b,1)}</button><div><p class="soft">${b.e==='leyendo'?'Leyendo':'Siguiente'}</p><h2>${esc(b.t)}</h2><p class="soft">${meta(b)}</p><button class="btn" data-a="est" data-id="${esc(b.id)}" data-v="${b.e==='leyendo'?'leido':'leyendo'}">${b.e==='leyendo'?'Lo he terminado':'Empezar'}</button><button class="link" data-a="est" data-id="${esc(b.id)}" data-v="pendiente">Quitar de aquí</button></div></article>`).join('')}</div>`
+:`<div class="empty"><p>No hay nada en la mesilla. Ojea un rato y trae lo que te apetezca.</p><button class="btn" data-tab="ojear">Ojear</button></div>`)},
+lista(){return `<div class="top"><h1>Mi lista</h1><button class="link" data-a="view">${S.view==='portadas'?'Ver en filas':'Ver portadas'}</button></div>
+<div class="chips">${[['todos','Todos'],['pendiente','Pendientes'],['leido','Leídos'],['ahorano','Ahora no'],['abandonado','Abandonados']].map(([k,v])=>`<button data-a="fest" data-v="${k}" aria-pressed="${k===S.est}">${v}</button>`).join('')}</div>
+<div class="tools"><input id="q" type="search" placeholder="Buscar título, autor o tema" aria-label="Buscar" value="${esc(q)}">
+<select id="grp" aria-label="Agrupar">${[['nada','Sin agrupar'],['s','Por colección'],['a','Por autor'],['c','Por categoría']].map(([k,v])=>`<option value="${k}" ${k===S.grp?'selected':''}>${v}</option>`).join('')}</select>
+<select id="ord" aria-label="Ordenar">${[['titulo','Por título'],['autor','Por autor'],['nuevo','Últimos añadidos'],['estrellas','Más estrellas'],['azar','Desordenada']].map(([k,v])=>`<option value="${k}" ${k===S.ord?'selected':''}>${v}</option>`).join('')}</select></div><div id="res"></div>`},
+mas(){return `<div class="top"><h1>Añadir</h1><button class="link" data-a="ajustes">Ajustes</button></div>
+<form id="fb"><input id="nq" type="search" enterkeyhint="search" placeholder="Título, autor o ISBN" aria-label="Título, autor o ISBN" autocomplete="off"><div class="acts" style="justify-content:start;margin-top:12px"><button class="btn">Buscar</button><button type="button" class="btn alt" data-a="mano">A mano</button><button type="button" class="btn alt" data-a="varios">Varios a la vez</button></div></form><div id="found" style="margin-top:22px" aria-live="polite"></div>`}};
+
+function res(){const nq=norm(q);let l=S.b.filter(b=>(S.est==='todos'||b.e===S.est||(S.est==='pendiente'&&b.e==='siguiente'))&&(!nq||norm([b.t,b.a,b.c,b.s].join(' ')).includes(nq)));
+const o={titulo:(a,b)=>cmp(a.t,b.t),autor:(a,b)=>cmp(a.a||'',b.a||'')||cmp(a.t,b.t),nuevo:(a,b)=>b.f-a.f,estrellas:(a,b)=>b.r-a.r||cmp(a.t,b.t),azar:(a,b)=>(mezcla[a.id]??=Math.random())-(mezcla[b.id]??=Math.random())}[S.ord];
+l.sort(o);
+const pinta=l=>S.view==='portadas'?`<div class="grid">${l.map(b=>`<button data-a="abrir" data-id="${esc(b.id)}" aria-label="${esc(b.t)}, ${esc(b.a)}">${cov(b)}<small>${b.r?stars(b.r):b.e==='pendiente'?'':E[b.e]}</small></button>`).join('')}</div>`:`<div class="rows">${l.map(b=>`<button data-a="abrir" data-id="${esc(b.id)}">${cov(b)}<span><strong>${esc(b.t)}</strong><small>${esc(b.a)}</small></span><small>${b.r?stars(b.r):b.e==='pendiente'?'':E[b.e]}</small></button>`).join('')}</div>`;
+let h='';if(!l.length)h=`<div class="empty"><p>${nq?'No hay nada con esa búsqueda.':'Aquí no hay libros todavía.'}</p></div>`;
+else if(S.grp==='nada')h=pinta(l);
+else{const g=new Map();for(const b of l){const k=b[S.grp]||'';g.has(k)||g.set(k,[]);g.get(k).push(b)}
+h=[...g].sort(([a],[b])=>!a?1:!b?-1:cmp(a,b)).map(([k,v])=>{if(S.grp==='s'&&k)v.sort((a,b)=>(a.n||99)-(b.n||99));const all=S.b.filter(b=>(b[S.grp]||'')===k),n=all.filter(b=>b.e==='leido').length;return `<section><div class="gh"><h2>${esc(k||(S.grp==='s'?'Sueltos':'Sin clasificar'))}</h2><span class="soft">${n?`${n} de ${all.length} leídos`:all.length+(all.length>1?' libros':' libro')}</span></div>${pinta(v)}</section>`}).join('')}
+$('#res').innerHTML=h}
+function render(){app.innerHTML=V[S.tab]();document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(S.tab==='lista')res()}
+const refresh=()=>{if(S.tab==='lista')res();else if(S.tab!=='mas'){const d=$('#deck'),x=d?.scrollLeft;render();if(x&&$('#deck'))$('#deck').scrollLeft=x}};
+
+function est(b,v){$('#toast').hidden=true;const old={e:b.e,ff:b.ff};if((v==='siguiente'||v==='leyendo')&&b.e!=='siguiente'&&b.e!=='leyendo'){const m=S.b.filter(x=>x.e==='siguiente'||x.e==='leyendo');if(m.length>=3){cambio(b,v,m);return false}}
+b.e=v;if(v==='leido')b.ff=Date.now();save();refresh();
+if(v==='leido')ficha(b,1);else toast(v==='siguiente'?'En la mesilla':v==='leyendo'?'Que lo disfrutes':E[v],()=>{Object.assign(b,old);save();refresh();if(dlg.open)ficha(b)});return true}
+function cambio(b,v,m){sheet.innerHTML=`<button class="link close" data-a="cerrar">Cerrar</button><h2>La mesilla está llena</h2><p class="soft" style="margin:8px 0">¿Cuál vuelve a la lista para hacer sitio a ${esc(b.t)}?</p><div class="rows">${m.map(x=>`<button data-a="cambia" data-id="${esc(b.id)}" data-v="${v}" data-x="${esc(x.id)}">${cov(x)}<span><strong>${esc(x.t)}</strong><small>${E[x.e]}</small></span></button>`).join('')}</div>`;open_()}
+const open_=()=>{if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
+function ficha(b,fin){sheet.innerHTML=`<button class="link close" data-a="cerrar">Cerrar</button><div class="head">${cov(b,1)}<div><h2>${esc(b.t)}</h2><p class="soft">${esc(b.a)}</p><p class="soft" style="font-size:14px;margin-top:6px">${[b.y,b.p&&b.p+' págs.',b.c].filter(Boolean).map(esc).join(', ')}${b.s?`<br>${esc(b.s)}${b.n?', n.º '+esc(b.n):''}`:''}</p></div></div>
+${fin?'<h2>¿Qué te ha parecido?</h2>':''}<div class="stars" role="group" aria-label="Tu nota">${[1,2,3,4,5].map(n=>`<button data-a="nota" data-id="${esc(b.id)}" data-v="${n}" class="${n<=b.r?'on':''}" aria-label="${n} estrellas" aria-pressed="${n===b.r}">★</button>`).join('')}</div>
+<div class="chips" style="margin-top:8px">${Object.entries(E).map(([k,v])=>`<button data-a="est" data-id="${esc(b.id)}" data-v="${k}" aria-pressed="${b.e===k}">${v}</button>`).join('')}</div>
+<p class="read">${esc(b.d||'Sin sinopsis todavía. Puedes escribirla en Editar.')}</p>${b.o?`<p class="lab">Tus notas</p><p class="read" style="margin-top:4px">${esc(b.o)}</p>`:''}
+<div class="acts" style="justify-content:start"><button class="btn alt" data-a="editar" data-id="${esc(b.id)}">Editar</button><button class="btn alt" data-a="portada" data-id="${esc(b.id)}">Cambiar portada</button><button class="link" data-a="borrar" data-id="${esc(b.id)}">Borrar</button></div>`;open_()}
+const dl=(id,k)=>`<datalist id="${id}">${[...new Set(S.b.map(b=>b[k]).filter(Boolean))].sort(cmp).map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`;
+function editar(b){const n=!b;b=b||{t:'',a:''};sheet.innerHTML=`<button class="link close" data-a="cerrar">Cerrar</button><h2>${n?'Libro nuevo':'Editar'}</h2><form id="fe" data-id="${esc(b.id||'')}">
+<label>Título<input name="t" required value="${esc(b.t)}"></label><label>Autor<input name="a" list="la" value="${esc(b.a)}"></label>
+<div class="row2"><label>Año<input name="y" inputmode="numeric" value="${esc(b.y)}"></label><label>Páginas<input name="p" inputmode="numeric" value="${esc(b.p)}"></label></div>
+<label>Categoría<input name="c" list="lc" value="${esc(b.c)}"></label><div class="row2"><label>Colección o saga<input name="s" list="ls" value="${esc(b.s)}"></label><label>Número<input name="n" inputmode="decimal" value="${esc(b.n)}"></label></div>
+<p class="lab">Para cuando te apetezca algo…</p><div class="chips">${['engancha','ligero','denso'].map(k=>`<button type="button" data-a="tog" data-v="${k}" aria-pressed="${!!b.m?.includes(k)}">${M[k]}</button>`).join('')}</div>
+<label>Sinopsis<textarea name="d" rows="5">${esc(b.d)}</textarea></label><label>Tus notas<textarea name="o" rows="3">${esc(b.o)}</textarea></label>${dl('la','a')+dl('lc','c')+dl('ls','s')}<button class="btn" style="margin-top:18px">Guardar</button></form>`;open_()}
+
+// Búsqueda: Google Books si hay clave, Open Library siempre como respaldo
+async function jget(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+const limpio=h=>new DOMParser().parseFromString(String(h||'').replace(/<br\s*\/?>|<\/p>/gi,'\n'),'text/html').body.textContent.trim();
+async function google(t){const u=l=>`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(t)}&maxResults=20&printType=books&country=ES${l}&key=${encodeURIComponent(S.key)}`;let r=(await jget(u('&langRestrict=es'))).items||[];if(!r.length)r=(await jget(u(''))).items||[];
+return r.map(({volumeInfo:v})=>({t:v.title||'',a:(v.authors||[]).join(', '),y:parseInt(v.publishedDate)||'',p:v.pageCount||'',c:v.categories?.[0]||'',d:limpio(v.description),img:(v.imageLinks?.thumbnail||'').replace('http:','https:').replace('&edge=curl','')}))}
+async function openlib(t){const r=await jget(`https://openlibrary.org/search.json?q=${encodeURIComponent(t)}&lang=es&limit=15&fields=key,title,author_name,first_publish_year,cover_i,number_of_pages_median,editions,editions.title,editions.cover_i,editions.language`);
+return r.docs.map(d=>{const e=d.editions?.docs?.[0],es=e?.language?.includes('spa');return{t:(es?e.title:d.title).split(/\s*\/\s*/)[0],a:(d.author_name||[]).slice(0,2).join(', '),y:d.first_publish_year||'',p:d.number_of_pages_median||'',c:'',d:'',img:(es&&e.cover_i||d.cover_i)?'ol:'+(es&&e.cover_i||d.cover_i):''}})}
+async function buscar(t){let r=[],fallo=0;if(S.key)try{r=await google(t)}catch{fallo++}
+if(r.filter(x=>x.img).length<4)try{const o=await openlib(t);r=r.concat(o)}catch{fallo++}
+if(!r.length&&fallo)throw Error('red');const vis=new Set;return r.filter(x=>{const k=norm(x.t+x.a)+x.img;return x.t&&!vis.has(k)&&vis.add(k)}).sort((a,b)=>!!b.img-!!a.img)}
+let F=[];
+async function busca(t,box,b){box.innerHTML='<p class="soft">Buscando…</p>';try{F=await buscar(t);box.innerHTML=F.length?`<div class="${b?'grid':'rows'}">${F.map((x,i)=>b?(x.img?`<button data-a="ponp" data-id="${esc(b.id)}" data-i="${i}" aria-label="${esc(x.t)}">${cov(x)}</button>`:''):`<button data-a="alta" data-i="${i}">${cov(x)}<span><strong>${esc(x.t)}</strong><small>${[x.a,x.y].filter(Boolean).map(esc).join(', ')}</small></span><span class="st">Añadir</span></button>`).join('')}</div>`:'<p class="soft">No aparece. Prueba con el autor o añádelo a mano.</p>'}catch{box.innerHTML='<p class="soft">No hay conexión con el catálogo. Prueba otra vez en un momento o añádelo a mano.</p>'}}
+const nid=()=>'l'+Date.now().toString(36)+(Math.random()*1e6|0).toString(36);
+const dup=x=>S.b.find(b=>norm(b.t)===norm(x.t)&&(!x.a||!b.a||norm(b.a)===norm(x.a)));
+function alta(x){const d=dup(x);if(d){toast('Ya lo tenías',()=>ficha(d),'Ver');return}const same=S.b.find(b=>b.a&&norm(b.a)===norm(x.a)&&b.c);const b={e:'pendiente',r:0,f:Date.now(),m:[],...x,c:x.c||same?.c||'',id:nid()};S.b.push(b);deck=null;save();toast('Añadido: '+b.t,()=>editar(b),'Completar');return b}
+async function completa(l){let n=0;for(const b of l){try{const r=await buscar((b.t+' '+(b.a||'')).trim()),k=norm(b.t);const x=r.find(x=>x.img&&norm(x.t)===k)||r.find(x=>x.img&&(norm(x.t).includes(k)||k.includes(norm(x.t))));if(x){b.img=b.img||x.img;for(const f of['a','y','p','c','d'])b[f]=b[f]||x[f];n++}b.x=1}catch{break}save();await new Promise(r=>setTimeout(r,700))}if(n)refresh();return n}
+function ajustes(){const n=S.b.filter(b=>!b.img).length;sheet.innerHTML=`<button class="link close" data-a="cerrar">Cerrar</button><h2>Ajustes</h2><form id="fk"><label>Clave de Google Books (opcional)<input id="gk" autocomplete="off" value="${esc(S.key)}" placeholder="Pégala aquí"></label><p class="soft" style="font-size:14px;margin:6px 0 12px">Sin ella, las portadas salen de Open Library. Con ella hay además sinopsis automáticas. Se guarda solo en este móvil.</p><button class="btn alt">Guardar clave</button></form>
+<p class="lab">Portadas</p><p style="margin:4px 0 10px">${n?`${n} sin portada real.`:'Todos tienen portada.'}</p>${n?'<button class="btn alt" data-a="completar">Buscarlas ahora</button>':''}
+<p class="lab">Copia de seguridad</p><p style="margin:4px 0 10px">Tu lista vive en este móvil. Guarda una copia de vez en cuando.</p><div class="acts" style="justify-content:start"><button class="btn alt" data-a="exporta">Descargar copia</button><button class="btn alt" data-a="copia">Copiar como texto</button><button class="btn alt" data-a="importa">Recuperar copia</button></div><input type="file" id="fi" accept=".json,application/json" hidden>`;open_()}
+
+const A={abrir:(d)=>ficha(by(d.id)),cerrar:()=>dlg.close(),mood(d){mood=d.v;deck=null;render()},barajar(){deck=null;render()},reset(){S.hoyno.ids=[];deck=null;save();render()},
+mesilla(d){est(by(d.id),'siguiente')},hoyno(d){S.hoyno.ids.push(d.id);deck=deck.filter(i=>i!==d.id);save();refresh()},
+est(d){const b=by(d.id);if(est(b,d.v)&&dlg.open&&d.v!=='leido')ficha(b)},cambia(d){by(d.x).e='pendiente';dlg.close();est(by(d.id),d.v)},
+nota(d){const b=by(d.id),v=+d.v;b.r=b.r===v?0:v;if(b.r&&['pendiente','siguiente','leyendo'].includes(b.e)){b.e='leido';b.ff=Date.now()}save();refresh();ficha(b)},
+editar:d=>editar(by(d.id)),mano:()=>editar(),tog(d,e){e.setAttribute('aria-pressed',e.getAttribute('aria-pressed')!=='true')},
+borrar(d){const i=S.b.findIndex(b=>b.id===d.id),b=S.b[i];S.b.splice(i,1);save();dlg.close();refresh();toast('Borrado: '+b.t,()=>{S.b.splice(i,0,b);save();refresh()})},
+portada(d){const b=by(d.id);sheet.innerHTML=`<button class="link close" data-a="ver" data-id="${esc(b.id)}">Volver</button><h2>Elige portada</h2><div class="acts" style="justify-content:start;margin:14px 0"><button class="btn alt" data-a="foto">Usar una foto</button><button class="btn alt" data-a="ponp" data-id="${esc(b.id)}" data-i="-1">Sin imagen</button></div><input type="file" id="ff" accept="image/*" data-id="${esc(b.id)}" hidden><div id="pf"></div>`;open_();busca(b.t+' '+b.a,$('#pf'),b)},ver:d=>ficha(by(d.id)),foto:()=>$('#ff').click(),
+ponp(d){const b=by(d.id);b.img=+d.i<0?'':F[d.i].img;if(+d.i<0)b.x=1;save();refresh();ficha(b)},alta:d=>alta(F[d.i]),
+varios(){sheet.innerHTML=`<button class="link close" data-a="cerrar">Cerrar</button><h2>Varios a la vez</h2><form id="fv"><label>Un libro por línea. Si quieres, el autor detrás de una coma.<textarea id="tv" rows="9" placeholder="Rayuela, Julio Cortázar"></textarea></label><button class="btn" style="margin-top:14px">Añadir todos</button></form>`;open_()},
+ajustes,view(){S.view=S.view==='portadas'?'filas':'portadas';save();render()},fest(d){S.est=d.v;save();render()},
+async completar(d,e){e.disabled=true;e.textContent='Buscando…';const n=await completa(S.b.filter(b=>!b.img));ajustes();toast(n?`${n} portadas encontradas`:'No he encontrado portadas nuevas')},
+exporta(){const {key,...r}=S,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r)],{type:'application/json'}));a.download=`por-leer-${hoy()}.json`;a.click();toast('Copia descargada')},
+async copia(){try{await navigator.clipboard.writeText(S.b.map(b=>[b.t,b.a,E[b.e],b.r?b.r+' estrellas':''].filter(Boolean).join(' | ')).join('\n'));toast('Lista copiada')}catch{toast('El móvil no deja copiar')}},importa:()=>$('#fi').click()};
+document.addEventListener('click',e=>{if(e.target===dlg)return dlg.close();const b=e.target.closest('[data-tab],[data-a]');if(!b)return;if(b.dataset.tab){S.tab=b.dataset.tab;$('#toast').hidden=true;if(S.tab==='ojear')deck=null;save();render();scrollTo(0,0)}else A[b.dataset.a](b.dataset,b)});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;res()}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.id==='grp'||t.id==='ord'){S[t.id]=t.value;if(t.value==='azar')mezcla={};save();res()}
+if(t.id==='ff'&&t.files[0])try{const b=by(t.dataset.id),i=await createImageBitmap(t.files[0]),w=360,c=document.createElement('canvas');c.width=w;c.height=Math.round(i.height*w/i.width);c.getContext('2d').drawImage(i,0,0,w,c.height);b.img=c.toDataURL('image/jpeg',.8);save();refresh();ficha(b)}catch{toast('No puedo leer esa imagen')}
+if(t.id==='fi'&&t.files[0])try{const r=JSON.parse(await t.files[0].text());if(!Array.isArray(r.b)||r.b.some(b=>!b.id||typeof b.t!=='string'))throw 0;const old=S;S={...S,b:r.b,seen:[...new Set([...S.seen,...(r.seen||[])])]};deck=null;save();dlg.close();render();toast(`Recuperados ${r.b.length} libros`,()=>{S=old;deck=null;save();render()})}catch{toast('Ese archivo no es una copia de esta app')}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+if(f.id==='fb'){const t=$('#nq').value.trim();if(t){$('#nq').blur();busca(t,$('#found'))}}
+if(f.id==='fk'){S.key=$('#gk').value.trim();save();toast('Guardado')}
+if(f.id==='fv'){let n=0,l=[];for(const x of $('#tv').value.split('\n').map(x=>x.trim()).filter(Boolean)){const i=x.lastIndexOf(','),o={t:(i>0?x.slice(0,i):x).trim(),a:i>0?x.slice(i+1).trim():''};if(!dup(o)){l.push(alta(o));n++}}dlg.close();toast(`${n} añadidos. Buscando portadas…`);completa(l).then(k=>k&&toast(`${k} portadas encontradas`))}
+if(f.id==='fe'){const o=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,v.trim()]));for(const k of['y','p','n'])o[k]=parseFloat(o[k])||'';o.m=[...f.querySelectorAll('[data-a=tog][aria-pressed=true]')].map(x=>x.dataset.v);let b=by(f.dataset.id);if(b){Object.assign(b,o);save()}else{b=alta(o);if(!b)return;completa([b])}refresh();ficha(b)}});
+document.addEventListener('keydown',e=>{const d=$('#deck');if(d&&!dlg.open&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();d.scrollBy({left:(e.key==='ArrowLeft'?-1:1)*d.firstElementChild.offsetWidth,behavior:'smooth'})}});
+render();
+completa(S.b.filter(b=>!b.img&&!b.x));
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
